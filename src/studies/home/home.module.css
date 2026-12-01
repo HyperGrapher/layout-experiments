@@ -1,0 +1,145 @@
+.page {
+  min-height: 100vh;
+  padding: 72px 24px 96px;
+  background: #f4f3f0;
+  color: #161616;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .page {
+    background: #121212;
+    color: #efeeec;
+  }
+}
+
+.header,
+.list {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.title {
+  margin: 12px 0 0;
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 54ch;
+  margin: 16px 0 0;
+  font-size: 17px;
+  line-height: 1.55;
+  opacity: 0.65;
+}
+
+.list {
+  margin-top: 56px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 40px 160px 1fr 32px;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 12px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.card:hover {
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.index {
+  font-size: 14px;
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.thumb {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card:hover .thumb img {
+  scale: 1.06;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cardTitle {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.desc {
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: 0.65;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.tag {
+  padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 999px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.arrow {
+  font-size: 22px;
+  transition: translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card:hover .arrow {
+  translate: 6px 0;
+}
+
+@media (max-width: 640px) {
+  .card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .index,
+  .arrow {
+    display: none;
+  }
+}

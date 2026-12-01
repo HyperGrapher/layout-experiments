@@ -1,7 +1,14 @@
-
+/*
+ * Global styles — shared by every study.
+ * Keep this to a basic reset only. Study-specific styles belong in that
+ * study's CSS Modules (src/studies/<study>/**.module.css) so studies can't
+ * break each other.
+ */
 @import "tailwindcss";
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -15,3 +22,9 @@ body {
   margin: 0;
 }
 
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}

@@ -1,0 +1,16 @@
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.25em;
+  height: 1.25em;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.char {
+  display: inline-block;
+  line-height: 1.25em;
+  /* the incoming copy sits exactly one line below the glyph */
+  text-shadow: 0 1.25em 0 currentColor;
+  will-change: transform;
+}

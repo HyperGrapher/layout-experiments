@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NavbarMegaMenuRouteImport } from './routes/navbar-mega-menu'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NavbarMegaMenuRoute = NavbarMegaMenuRouteImport.update({
+  id: '/navbar-mega-menu',
+  path: '/navbar-mega-menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/navbar-mega-menu': typeof NavbarMegaMenuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/navbar-mega-menu': typeof NavbarMegaMenuRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/navbar-mega-menu': typeof NavbarMegaMenuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/navbar-mega-menu'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/navbar-mega-menu'
+  id: '__root__' | '/' | '/navbar-mega-menu'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  NavbarMegaMenuRoute: typeof NavbarMegaMenuRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/navbar-mega-menu': {
+      id: '/navbar-mega-menu'
+      path: '/navbar-mega-menu'
+      fullPath: '/navbar-mega-menu'
+      preLoaderRoute: typeof NavbarMegaMenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  NavbarMegaMenuRoute: NavbarMegaMenuRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
