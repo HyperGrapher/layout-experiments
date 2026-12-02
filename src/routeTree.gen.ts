@@ -10,11 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CosmeticsStoreRouteImport } from './routes/cosmetics-store'
 import { Route as NavbarMegaMenuRouteImport } from './routes/navbar-mega-menu'
+import { Route as CosmeticsStoreIndexRouteImport } from './routes/cosmetics-store/index'
+import { Route as CosmeticsStoreAboutRouteImport } from './routes/cosmetics-store/about'
+import { Route as CosmeticsStoreCartRouteImport } from './routes/cosmetics-store/cart'
+import { Route as CosmeticsStoreShopRouteImport } from './routes/cosmetics-store/shop'
+import { Route as CosmeticsStoreProductSlugRouteImport } from './routes/cosmetics-store/product.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CosmeticsStoreRoute = CosmeticsStoreRouteImport.update({
+  id: '/cosmetics-store',
+  path: '/cosmetics-store',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NavbarMegaMenuRoute = NavbarMegaMenuRouteImport.update({
@@ -22,30 +33,98 @@ const NavbarMegaMenuRoute = NavbarMegaMenuRouteImport.update({
   path: '/navbar-mega-menu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CosmeticsStoreIndexRoute = CosmeticsStoreIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CosmeticsStoreRoute,
+} as any)
+const CosmeticsStoreAboutRoute = CosmeticsStoreAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => CosmeticsStoreRoute,
+} as any)
+const CosmeticsStoreCartRoute = CosmeticsStoreCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => CosmeticsStoreRoute,
+} as any)
+const CosmeticsStoreShopRoute = CosmeticsStoreShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => CosmeticsStoreRoute,
+} as any)
+const CosmeticsStoreProductSlugRoute =
+  CosmeticsStoreProductSlugRouteImport.update({
+    id: '/product/$slug',
+    path: '/product/$slug',
+    getParentRoute: () => CosmeticsStoreRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cosmetics-store': typeof CosmeticsStoreRouteWithChildren
   '/navbar-mega-menu': typeof NavbarMegaMenuRoute
+  '/cosmetics-store/about': typeof CosmeticsStoreAboutRoute
+  '/cosmetics-store/cart': typeof CosmeticsStoreCartRoute
+  '/cosmetics-store/shop': typeof CosmeticsStoreShopRoute
+  '/cosmetics-store/': typeof CosmeticsStoreIndexRoute
+  '/cosmetics-store/product/$slug': typeof CosmeticsStoreProductSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/navbar-mega-menu': typeof NavbarMegaMenuRoute
+  '/cosmetics-store/about': typeof CosmeticsStoreAboutRoute
+  '/cosmetics-store/cart': typeof CosmeticsStoreCartRoute
+  '/cosmetics-store/shop': typeof CosmeticsStoreShopRoute
+  '/cosmetics-store': typeof CosmeticsStoreIndexRoute
+  '/cosmetics-store/product/$slug': typeof CosmeticsStoreProductSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cosmetics-store': typeof CosmeticsStoreRouteWithChildren
   '/navbar-mega-menu': typeof NavbarMegaMenuRoute
+  '/cosmetics-store/about': typeof CosmeticsStoreAboutRoute
+  '/cosmetics-store/cart': typeof CosmeticsStoreCartRoute
+  '/cosmetics-store/shop': typeof CosmeticsStoreShopRoute
+  '/cosmetics-store/': typeof CosmeticsStoreIndexRoute
+  '/cosmetics-store/product/$slug': typeof CosmeticsStoreProductSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/navbar-mega-menu'
+  fullPaths:
+    | '/'
+    | '/cosmetics-store'
+    | '/navbar-mega-menu'
+    | '/cosmetics-store/about'
+    | '/cosmetics-store/cart'
+    | '/cosmetics-store/shop'
+    | '/cosmetics-store/'
+    | '/cosmetics-store/product/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/navbar-mega-menu'
-  id: '__root__' | '/' | '/navbar-mega-menu'
+  to:
+    | '/'
+    | '/navbar-mega-menu'
+    | '/cosmetics-store/about'
+    | '/cosmetics-store/cart'
+    | '/cosmetics-store/shop'
+    | '/cosmetics-store'
+    | '/cosmetics-store/product/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/cosmetics-store'
+    | '/navbar-mega-menu'
+    | '/cosmetics-store/about'
+    | '/cosmetics-store/cart'
+    | '/cosmetics-store/shop'
+    | '/cosmetics-store/'
+    | '/cosmetics-store/product/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CosmeticsStoreRoute: typeof CosmeticsStoreRouteWithChildren
   NavbarMegaMenuRoute: typeof NavbarMegaMenuRoute
 }
 
@@ -58,6 +137,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cosmetics-store': {
+      id: '/cosmetics-store'
+      path: '/cosmetics-store'
+      fullPath: '/cosmetics-store'
+      preLoaderRoute: typeof CosmeticsStoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/navbar-mega-menu': {
       id: '/navbar-mega-menu'
       path: '/navbar-mega-menu'
@@ -65,11 +151,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NavbarMegaMenuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cosmetics-store/': {
+      id: '/cosmetics-store/'
+      path: '/'
+      fullPath: '/cosmetics-store/'
+      preLoaderRoute: typeof CosmeticsStoreIndexRouteImport
+      parentRoute: typeof CosmeticsStoreRoute
+    }
+    '/cosmetics-store/about': {
+      id: '/cosmetics-store/about'
+      path: '/about'
+      fullPath: '/cosmetics-store/about'
+      preLoaderRoute: typeof CosmeticsStoreAboutRouteImport
+      parentRoute: typeof CosmeticsStoreRoute
+    }
+    '/cosmetics-store/cart': {
+      id: '/cosmetics-store/cart'
+      path: '/cart'
+      fullPath: '/cosmetics-store/cart'
+      preLoaderRoute: typeof CosmeticsStoreCartRouteImport
+      parentRoute: typeof CosmeticsStoreRoute
+    }
+    '/cosmetics-store/shop': {
+      id: '/cosmetics-store/shop'
+      path: '/shop'
+      fullPath: '/cosmetics-store/shop'
+      preLoaderRoute: typeof CosmeticsStoreShopRouteImport
+      parentRoute: typeof CosmeticsStoreRoute
+    }
+    '/cosmetics-store/product/$slug': {
+      id: '/cosmetics-store/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/cosmetics-store/product/$slug'
+      preLoaderRoute: typeof CosmeticsStoreProductSlugRouteImport
+      parentRoute: typeof CosmeticsStoreRoute
+    }
   }
 }
 
+interface CosmeticsStoreRouteChildren {
+  CosmeticsStoreAboutRoute: typeof CosmeticsStoreAboutRoute
+  CosmeticsStoreCartRoute: typeof CosmeticsStoreCartRoute
+  CosmeticsStoreShopRoute: typeof CosmeticsStoreShopRoute
+  CosmeticsStoreIndexRoute: typeof CosmeticsStoreIndexRoute
+  CosmeticsStoreProductSlugRoute: typeof CosmeticsStoreProductSlugRoute
+}
+
+const CosmeticsStoreRouteChildren: CosmeticsStoreRouteChildren = {
+  CosmeticsStoreAboutRoute: CosmeticsStoreAboutRoute,
+  CosmeticsStoreCartRoute: CosmeticsStoreCartRoute,
+  CosmeticsStoreShopRoute: CosmeticsStoreShopRoute,
+  CosmeticsStoreIndexRoute: CosmeticsStoreIndexRoute,
+  CosmeticsStoreProductSlugRoute: CosmeticsStoreProductSlugRoute,
+}
+
+const CosmeticsStoreRouteWithChildren = CosmeticsStoreRoute._addFileChildren(
+  CosmeticsStoreRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CosmeticsStoreRoute: CosmeticsStoreRouteWithChildren,
   NavbarMegaMenuRoute: NavbarMegaMenuRoute,
 }
 export const routeTree = rootRouteImport

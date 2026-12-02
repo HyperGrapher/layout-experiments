@@ -1,0 +1,163 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--well);
+}
+
+.mediaLink {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.img,
+.imgAlt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity 0.9s var(--ease),
+    transform 1.6s var(--ease-out);
+}
+
+.imgAlt {
+  opacity: 0;
+  transform: scale(1.06);
+}
+
+@media (hover: hover) {
+  .card:hover .img {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  .card:hover .imgAlt {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* quick add: a full-width pill that rises from the bottom edge on hover */
+.quick {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transform: translateY(calc(100% + 16px));
+  transition:
+    transform 0.6s var(--ease),
+    background-color 0.4s,
+    color 0.4s;
+}
+
+.card:hover .quick,
+.quick:focus-visible {
+  transform: none;
+}
+
+.quick:hover,
+.quick[data-added='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.quick[data-added='true'] {
+  transform: none;
+}
+
+.quick:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.quickIcon {
+  display: grid;
+  place-items: center;
+}
+
+/* touch: a small round + in the corner instead */
+@media (hover: none) {
+  .quick {
+    left: auto;
+    width: 40px;
+    height: 40px;
+    transform: none;
+  }
+  .quickText {
+    display: none;
+  }
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.name {
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.6s var(--ease);
+}
+
+.card:hover .name {
+  background-size: 100% 1px;
+}
+
+.price {
+  flex-shrink: 0;
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.from {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
